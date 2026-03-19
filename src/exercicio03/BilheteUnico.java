@@ -5,11 +5,13 @@ import java.util.Random;
 public class BilheteUnico {
     int numero;
     double saldo;
-    final static double tarifaBase = 5.4;
+    final static double tarifaBase = 5.4; //final -> para dizer que o valor não pode ser mudado
+    Usuario usuario;
 
-    public BilheteUnico() {
+    public BilheteUnico(Usuario usuario) {
         this.numero = gerarNumero();
         this.saldo = 0;
+        this.usuario = usuario;
 
     }
 
@@ -23,13 +25,20 @@ public class BilheteUnico {
     }
 
     public double calcularTarifa() {
-        return 0.0;
+        double valor = tarifaBase;
+        if(usuario.tipoTarifa.equalsIgnoreCase("estudante") || usuario.tipoTarifa.equalsIgnoreCase("professor") ) {
+            valor = tarifaBase / 2;
+        }
+        return valor;
     }
 
     public boolean passarNaCatraca() {
         double valor = calcularTarifa();
-
-        return true;
+        if (saldo >= valor){
+            saldo -= valor;
+            return true;
+        }
+        return false;
     }
 
 }
